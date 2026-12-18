@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XI-7 MEDIVORA | Galeri Kelas</title>
+<style>
+:root{--ink:#18372b;--muted:#64796e;--accent:#28734e;--accent-dark:#174d35;--bg:#f2f7f2;--card:#fff;--line:#d8e7dc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:58px 7% 48px;background:radial-gradient(circle at 90% 15%,#75a98755 0 9%,transparent 9.3%),radial-gradient(circle at 7% 90%,#a9cbb055 0 12%,transparent 12.3%),linear-gradient(125deg,#153f2d,#28734e 58%,#4d8b61);color:white;position:relative;overflow:hidden}
+.top{max-width:1100px;margin:auto;position:relative;z-index:1}.ornament{margin-top:22px;color:#c8e3ce;font-size:25px;letter-spacing:5px;opacity:.9}.tag{display:inline-block;padding:7px 12px;border:1px solid #ffffff80;border-radius:30px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(34px,6vw,58px);margin:18px 0 10px;letter-spacing:1.5px;text-shadow:0 3px 16px #0b2b1b55}.intro{max-width:560px;line-height:1.7;color:#e1f1e5;margin:0}
+main{max-width:1100px;margin:34px auto;padding:0 22px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:22px}
+.search{flex:1;min-width:190px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px;background:white}
+button,.upload-label{border:0;border-radius:12px;padding:13px 17px;background:var(--accent);color:white;font-weight:700;cursor:pointer;font-size:14px}.upload-label input{display:none}
+.note{font-size:13px;color:var(--muted);margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px}
+.card{background:var(--card);border-radius:17px;overflow:hidden;box-shadow:0 5px 22px #174d3510;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#e7e8f2}.caption{padding:13px 15px}.caption strong{display:block;font-size:14px}.caption span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.message-section{margin:42px 0 20px;background:#fff;padding:26px;border-radius:18px;box-shadow:0 5px 22px #174d3510}.message-section h2{margin:0 0 8px;font-size:25px}.message-section .desc{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 20px}.field{margin:16px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}.field textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px;font:14px Arial;line-height:1.6;color:var(--ink)}.field textarea:focus{outline:2px solid #b6d8c1;border-color:var(--accent)}.save-status{font-size:13px;color:#28734e;margin-left:10px}.empty{grid-column:1/-1;text-align:center;padding:60px 15px;background:white;border:1px dashed #d7d9e7;border-radius:16px;color:var(--muted);line-height:1.7}
+footer{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px}
+.lightbox{display:none;position:fixed;inset:0;background:#101225ed;z-index:5;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:95vw;max-height:85vh;object-fit:contain;border-radius:10px}.close{position:absolute;top:20px;right:24px;background:white;color:#222;padding:10px 14px}
+@media(max-width:560px){header{padding:42px 22px}.toolbar{align-items:stretch}.upload-label{text-align:center}}
+</style></head>
+<body>
+<header><div class="top"><span class="tag">✦ KENANGAN BERSAMA ✦</span><h1>XI-7 MEDIVORA</h1><p class="intro">Satu kelas, banyak cerita. Tempat menyimpan momen, tawa, dan kenangan yang akan selalu kita ingat.</p><div class="ornament" aria-hidden="true">❧　✦　❧</div></div></header>
+<main><div class="toolbar"><input id="search" class="search" type="search" placeholder="Cari foto atau kegiatan..."><label class="upload-label">＋ Tambahkan Foto<input id="files" type="file" accept="image/*" multiple></label></div>
+<p class="note">Pilih foto dari perangkat untuk menampilkannya di galeri. Foto yang ditambahkan tersimpan sementara di browser/perangkat ini.</p>
+<section id="gallery" class="grid"><div class="empty" id="empty">Belum ada foto di galeri.<br>Tekan <b>“Tambahkan Foto”</b> untuk mulai mengisi kenangan kelas.</div></section>
+<section class="message-section" aria-labelledby="message-title">
+<h2 id="message-title">Kesan dan Pesan</h2>
+<p class="desc">Tuliskan kesan dan pesanmu sendiri pada kolom di bawah ini.</p>
+<div class="field"><label for="kesan">Kesan</label><textarea id="kesan" placeholder="Tulis kesan di sini..."></textarea></div>
+<div class="field"><label for="pesan">Pesan</label><textarea id="pesan" placeholder="Tulis pesan di sini..."></textarea></div>
+<button id="saveMessage" type="button">Simpan Kesan &amp; Pesan</button><span class="save-status" id="saveStatus" aria-live="polite"></span>
+</section></main>
+<footer>© <span id="year"></span> XI-7 MEDIVORA · Dibuat untuk menyimpan kenangan bersama</footer>
+<div class="lightbox" id="lightbox"><button class="close" id="close">Tutup ✕</button><img id="large" alt="Foto kelas"></div>
+<script>
+const files=document.getElementById('files'),gallery=document.getElementById('gallery'),search=document.getElementById('search'),empty=document.getElementById('empty');let photos=[];
+document.getElementById('year').textContent=new Date().getFullYear();
+const kesan=document.getElementById('kesan'),pesan=document.getElementById('pesan'),saveStatus=document.getElementById('saveStatus');
+try{kesan.value=localStorage.getItem('galeriKelasKesan')||'';pesan.value=localStorage.getItem('galeriKelasPesan')||'';}catch(e){}
+document.getElementById('saveMessage').addEventListener('click',()=>{try{localStorage.setItem('galeriKelasKesan',kesan.value);localStorage.setItem('galeriKelasPesan',pesan.value);saveStatus.textContent='Tersimpan di perangkat ini.';}catch(e){saveStatus.textContent='Tidak dapat menyimpan di browser ini.';}});
+function render(){gallery.innerHTML='';const q=search.value.toLowerCase();const shown=photos.filter(p=>p.name.toLowerCase().includes(q));if(!shown.length){gallery.innerHTML=`<div class="empty">${photos.length?'Foto tidak ditemukan.':'Belum ada foto di galeri.<br>Tekan <b>“Tambahkan Foto”</b> untuk mulai mengisi kenangan kelas.'}</div>`;return;}shown.forEach(p=>{const card=document.createElement('article');card.className='card';card.innerHTML=`<img src="${p.url}" alt="${p.name}"><div class="caption"><strong></strong><span>Kenangan kelas</span></div>`;card.querySelector('strong').textContent=p.name;card.addEventListener('click',()=>{document.getElementById('large').src=p.url;document.getElementById('lightbox').classList.add('open')});gallery.appendChild(card)})}
+files.addEventListener('change',e=>{[...e.target.files].filter(f=>f.type.startsWith('image/')).forEach(f=>photos.unshift({name:f.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' '),url:URL.createObjectURL(f)}));render();files.value=''});search.addEventListener('input',render);document.getElementById('close').onclick=()=>document.getElementById('lightbox').classList.remove('open');document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')e.currentTarget.classList.remove('open')};
+</script></body></html>
